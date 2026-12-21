@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>PDF Page Size Checker</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Print tools <span> / </span> v0.1</p>
+    <h1>PDF Page Size Checker</h1>
+    <p>See whether each page matches the size you meant to export. Your PDF stays on this device.</p>
+  </header>
+  <form id="form" novalidate>
+    <label for="pdf" class="label">1. Choose a PDF</label>
+    <input id="pdf" type="file" accept=".pdf,application/pdf" aria-describedby="filename limits">
+    <p id="filename" class="filename">No PDF selected</p>
+    <p class="hint" id="limits">Up to 40 MB and 2,000 pages.</p>
+    <div class="control">
+      <label class="label" for="preset">2. Expected page size</label>
+      <select id="preset">
+        <option value="letter">US Letter</option>
+        <option value="a4">A4</option>
+        <option value="book">6 × 9 in book</option>
+        <option value="custom">Custom width and height</option>
+      </select>
+      <div class="format-row">
+        <span class="hint" id="dimensions"></span>
+        <label class="hint" id="orientation"><input id="landscape" type="checkbox"> Landscape</label>
+      </div>
+      <div id="custom" class="custom" hidden>
+        <label>Width<input id="width" type="number" step="any" min="0" inputmode="decimal" placeholder="8.5"></label>
+        <label>Height<input id="height" type="number" step="any" min="0" inputmode="decimal" placeholder="11"></label>
+        <label>Unit<select id="unit" aria-label="Unit"><option value="in">Inches</option><option value="mm">Millimetres</option></select></label>
+      </div>
+    </div>
+    <div class="control">
+      <label class="label" for="box">3. Which boundary?</label>
+      <select id="box" aria-describedby="box-help">
+        <option value="media">Full page (MediaBox)</option>
+        <option value="trim">Finished size (TrimBox)</option>
+        <option value="crop">Visible area (CropBox)</option>
+      </select>
+      <p class="hint" id="box-help">Start with Full page. For files with bleed, Finished size uses the trim box if the PDF declares one.</p>
+    </div>
+    <div class="actions">
+      <button type="submit" id="check">Check page sizes</button>
+      <button type="button" class="secondary" id="demo">Try a sample</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+  <section id="results" aria-label="Page-size results" hidden>
+    <h2 id="summary" aria-live="polite"></h2>
+    <p id="details"></p>
+    <table aria-label="Measured PDF pages"><thead><tr><th scope="col">Page</th><th scope="col">Size</th><th scope="col">Box used</th><th scope="col">Result</th></tr></thead><tbody id="rows"></tbody></table>
+    <p id="more" class="hint"></p>
+  </section>
+  <footer>Checks page dimensions only. It does not check artwork, bleed, image quality, or whether a printer will accept the file.</footer>
+</main>
+<script>/*__APP__*/</script>
+</body>
+</html>
